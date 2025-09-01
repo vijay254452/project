@@ -1,0 +1,36 @@
+pipeline {
+    agent any
+
+    environment {
+        DEPLOY_DIR = "/var/www/html/jenkins-site"
+    }
+
+    stages {
+        stage('Clone Repository') {
+            steps {
+                git 'https://github.com/your-username/my-website.git'
+            }
+        }
+
+        stage('Deploy to Web Server') {
+            steps {
+                script {
+                    sh '''
+                        echo "Deploying website to $DEPLOY_DIR"
+                        sudo mkdir -p $DEPLOY_DIR
+                        sudo cp -r * $DEPLOY_DIR
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Deployment completed successfully."
+        }
+        failure {
+            echo "Deployment failed."
+        }
+    }
+}
