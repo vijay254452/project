@@ -2,13 +2,13 @@ pipeline {
     agent any
 
     environment {
-        DEPLOY_DIR = "/var/www/html/jenkins-site"
+        DEPLOY_DIR = "/var/www/html/3.110.29.198:8080"
     }
 
     stages {
         stage('Clone Repository') {
             steps {
-                git 'https://github.com/your-username/my-website.git'
+                git 'https://github.com/vijay254452/project.git'
             }
         }
 
